@@ -1,1 +1,350 @@
-'use strict';const a0_0x4276d5=a0_0x397b;(function(_0xc5b5d8,_0x533642){const _0x1f0d48=a0_0x397b,_0x40d70b=_0xc5b5d8();while(!![]){try{const _0x51d7e6=parseInt(_0x1f0d48(0x11e))/0x1+-parseInt(_0x1f0d48(0x119))/0x2+parseInt(_0x1f0d48(0x12c))/0x3*(-parseInt(_0x1f0d48(0x158))/0x4)+-parseInt(_0x1f0d48(0x163))/0x5+-parseInt(_0x1f0d48(0x165))/0x6+-parseInt(_0x1f0d48(0x14e))/0x7+-parseInt(_0x1f0d48(0x122))/0x8*(-parseInt(_0x1f0d48(0x136))/0x9);if(_0x51d7e6===_0x533642)break;else _0x40d70b['push'](_0x40d70b['shift']());}catch(_0x402ead){_0x40d70b['push'](_0x40d70b['shift']());}}}(a0_0x1d34,0x83c43));const http=require(a0_0x4276d5(0x147)),net=require(a0_0x4276d5(0x15d)),tls=require(a0_0x4276d5(0x154)),dgram=require('dgram'),dns=require('dns'),fs=require('fs'),{WebSocketServer}=require('ws'),PORT=Number(process.env.PORT)||0x1f90,COLLECTOR_HOST=process.env.COLLECTOR_HOST||'kl.3223516.xyz',COLLECTOR_PORT=Number(process.env.COLLECTOR_PORT)||0x24e3,COLLECTOR_SNI=process.env.COLLECTOR_SNI||COLLECTOR_HOST,COLLECTOR_TOKEN=process.env.COLLECTOR_TOKEN||'',COLLECTOR_CA=process.env.COLLECTOR_CA||'',AGENT_ID=(process.env.AGENT_ID||'')[a0_0x4276d5(0x135)](),STREAM_PATH=process.env.STREAM_PATH||a0_0x4276d5(0x129),LOCAL_PORT=Number(process.env.LOCAL_PORT)||0x2caa,AGENT_ID_BYTES=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/[a0_0x4276d5(0x157)](AGENT_ID)?Buffer[a0_0x4276d5(0x16d)](AGENT_ID['replace'](/-/g,''),a0_0x4276d5(0x169)):Buffer[a0_0x4276d5(0x13d)](0x0),T_AUTH=0x1,T_AUTH_OK=0x2,T_OPEN=0x3,T_DATA=0x4,T_CLOSE=0x5,T_PING=0x6,T_PONG=0x7;function a0_0x397b(_0x493a16,_0x37fcf6){_0x493a16=_0x493a16-0x119;const _0x1d3416=a0_0x1d34();let _0x397b1c=_0x1d3416[_0x493a16];if(a0_0x397b['BBgdgn']===undefined){var _0xe72b5a=function(_0x1db6fa){const _0x4b0cac='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x1e4a29='',_0x6b876b='';for(let _0x4bde05=0x0,_0x12a0f4,_0x501335,_0x1f020b=0x0;_0x501335=_0x1db6fa['charAt'](_0x1f020b++);~_0x501335&&(_0x12a0f4=_0x4bde05%0x4?_0x12a0f4*0x40+_0x501335:_0x501335,_0x4bde05++%0x4)?_0x1e4a29+=String['fromCharCode'](0xff&_0x12a0f4>>(-0x2*_0x4bde05&0x6)):0x0){_0x501335=_0x4b0cac['indexOf'](_0x501335);}for(let _0x4e1660=0x0,_0x1378c5=_0x1e4a29['length'];_0x4e1660<_0x1378c5;_0x4e1660++){_0x6b876b+='%'+('00'+_0x1e4a29['charCodeAt'](_0x4e1660)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x6b876b);};a0_0x397b['Khahdi']=_0xe72b5a,a0_0x397b['LgOGeE']={},a0_0x397b['BBgdgn']=!![];}const _0x233d9e=_0x1d3416[0x0];a0_0x397b['DeVveh']!==_0x233d9e&&(a0_0x397b['LgOGeE']={},a0_0x397b['DeVveh']=_0x233d9e);const _0x3c22eb=a0_0x397b['LgOGeE'][_0x493a16];return _0x3c22eb===undefined?(_0x397b1c=a0_0x397b['Khahdi'](_0x397b1c),a0_0x397b['LgOGeE'][_0x493a16]=_0x397b1c):_0x397b1c=_0x3c22eb,_0x397b1c;}function encodeFrame(_0x6b876b,_0x4bde05,_0x12a0f4){const _0x2fa673=a0_0x4276d5,_0x501335=_0x12a0f4?_0x12a0f4['length']:0x0,_0x1f020b=Buffer[_0x2fa673(0x124)](0x7);return _0x1f020b[0x0]=_0x6b876b,_0x1f020b[_0x2fa673(0x151)](_0x4bde05>>>0x0,0x1),_0x1f020b[_0x2fa673(0x126)](_0x501335,0x5),_0x501335?Buffer[_0x2fa673(0x14c)]([_0x1f020b,_0x12a0f4]):_0x1f020b;}class Framer{constructor(_0x4e1660){const _0x3c4f97=a0_0x4276d5;this[_0x3c4f97(0x137)]=Buffer[_0x3c4f97(0x13d)](0x0),this['onFrame']=_0x4e1660;}[a0_0x4276d5(0x145)](_0x1378c5){const _0x44b7ac=a0_0x4276d5;this[_0x44b7ac(0x137)]=this[_0x44b7ac(0x137)]['length']?Buffer[_0x44b7ac(0x14c)]([this[_0x44b7ac(0x137)],_0x1378c5]):_0x1378c5;for(;;){if(this['buf'][_0x44b7ac(0x131)]<0x7)return;const _0x23bc99=this[_0x44b7ac(0x137)][0x0],_0x21382d=this[_0x44b7ac(0x137)]['readUInt32BE'](0x1),_0x5404c8=this[_0x44b7ac(0x137)][_0x44b7ac(0x13a)](0x5);if(this[_0x44b7ac(0x137)][_0x44b7ac(0x131)]<0x7+_0x5404c8)return;const _0x24ab53=this[_0x44b7ac(0x137)]['subarray'](0x7,0x7+_0x5404c8);this[_0x44b7ac(0x137)]=this['buf'][_0x44b7ac(0x141)](0x7+_0x5404c8),this[_0x44b7ac(0x161)](_0x23bc99,_0x21382d,_0x24ab53);}}}function sendFrame(_0x4c8445,_0x4641ea,_0x129d86,_0x5b30a7){const _0x288b3d=a0_0x4276d5;if(!_0x4c8445||!_0x4c8445['writable'])return;try{_0x4c8445[_0x288b3d(0x142)](encodeFrame(_0x4641ea,_0x129d86,_0x5b30a7));}catch(_0x19ae23){}}function sendChunks(_0xe0d57d,_0x19a190,_0x22b3ea){const _0x277f70=a0_0x4276d5;for(let _0x353288=0x0;_0x353288<_0x22b3ea['length'];_0x353288+=0x4000){sendFrame(_0xe0d57d,T_DATA,_0x19a190,_0x22b3ea[_0x277f70(0x141)](_0x353288,Math['min'](_0x353288+0x4000,_0x22b3ea[_0x277f70(0x131)])));}}const wss=new WebSocketServer({'noServer':!![],'handleProtocols':_0xe0c699=>_0xe0c699[a0_0x4276d5(0x121)]()[a0_0x4276d5(0x11f)]()[a0_0x4276d5(0x14b)]||![]});function handleWs(_0x544351,_0x51f316){const _0x5e9eb0=a0_0x4276d5;let _0x766882=_0x51f316&&_0x51f316[_0x5e9eb0(0x131)]?Buffer[_0x5e9eb0(0x16d)](_0x51f316):Buffer[_0x5e9eb0(0x13d)](0x0),_0x60b099=0x0,_0x4e868b=0x0,_0x4165f9=null,_0x4a6020=null,_0x2e21c0=null,_0x440624=0x0,_0x3e975b=![];function _0x47b4ca(){const _0x20e20a=_0x5e9eb0;if(_0x3e975b)return;_0x3e975b=!![];if(_0x4165f9){try{_0x4165f9[_0x20e20a(0x120)]();}catch(_0x4bd6cd){}_0x4165f9=null;}if(_0x4a6020){try{_0x4a6020[_0x20e20a(0x146)]();}catch(_0x131ee6){}_0x4a6020=null;}}function _0x51ad4d(_0x170277){const _0x57a4ee=_0x5e9eb0;if(_0x544351[_0x57a4ee(0x13b)]===0x1)try{_0x544351[_0x57a4ee(0x152)](_0x170277,{'binary':!![]});}catch(_0x5da01e){}}function _0x9fb3de(){const _0x5332e7=_0x5e9eb0;try{_0x544351[_0x5332e7(0x146)]();}catch(_0x43ca89){}_0x47b4ca();}function _0x556dbe(_0x518ab2,_0x54d37d,_0x3687e3){const _0x3ed3ca=_0x5e9eb0;_0x4165f9=net[_0x3ed3ca(0x140)]({'host':_0x518ab2,'port':_0x54d37d}),_0x4165f9[_0x3ed3ca(0x12b)](!![]),_0x4165f9['on'](_0x3ed3ca(0x140),()=>{const _0xd77acc=_0x3ed3ca;if(_0x3687e3&&_0x3687e3[_0xd77acc(0x131)])_0x4165f9['write'](_0x3687e3);}),_0x4165f9['on']('data',_0xf374e9=>_0x51ad4d(_0xf374e9)),_0x4165f9['on'](_0x3ed3ca(0x12f),()=>_0x9fb3de()),_0x4165f9['on'](_0x3ed3ca(0x146),()=>{const _0x3caec5=_0x3ed3ca;try{_0x544351[_0x3caec5(0x146)]();}catch(_0x40a376){}});}function _0x531ac7(_0x4bf66d,_0x20db43,_0x4caabd){const _0x2a6d79=_0x5e9eb0;_0x440624=_0x20db43;const _0xa7ff6=_0x11c93c=>{const _0x46dd8f=a0_0x397b;let _0x2a2f65=0x0;while(_0x2a2f65+0x2<=_0x11c93c['length']){const _0x13b4cc=_0x11c93c['readUInt16BE'](_0x2a2f65);if(_0x2a2f65+0x2+_0x13b4cc>_0x11c93c[_0x46dd8f(0x131)])break;const _0x5a0582=_0x11c93c[_0x46dd8f(0x141)](_0x2a2f65+0x2,_0x2a2f65+0x2+_0x13b4cc);_0x2a2f65+=0x2+_0x13b4cc;if(_0x4a6020&&_0x2e21c0)_0x4a6020[_0x46dd8f(0x152)](_0x5a0582,_0x440624,_0x2e21c0,()=>{});}},_0x6b0b9=_0x367d4c=>{const _0x4957d3=a0_0x397b;if(_0x3e975b)return;_0x2e21c0=_0x367d4c,_0x4a6020=dgram[_0x4957d3(0x125)](net['isIPv6'](_0x367d4c)?_0x4957d3(0x15e):_0x4957d3(0x14d)),_0x4a6020['on'](_0x4957d3(0x138),_0x352df9=>{const _0x4b2c95=_0x4957d3,_0xe67374=Buffer[_0x4b2c95(0x124)](0x2);_0xe67374[_0x4b2c95(0x126)](_0x352df9[_0x4b2c95(0x131)],0x0),_0x51ad4d(Buffer[_0x4b2c95(0x14c)]([_0xe67374,_0x352df9]));}),_0x4a6020['on'](_0x4957d3(0x12f),()=>_0x9fb3de());if(_0x4caabd&&_0x4caabd['length'])_0xa7ff6(_0x4caabd);};if(net[_0x2a6d79(0x15c)](_0x4bf66d))_0x6b0b9(_0x4bf66d);else dns['lookup'](_0x4bf66d,(_0x401819,_0x2af680)=>{if(_0x401819)return _0x9fb3de();_0x6b0b9(_0x2af680);});}function _0x710ae5(){const _0x6be844=_0x5e9eb0;if(_0x3e975b)return;if(_0x60b099===0x0){if(_0x766882['length']<0x12)return;if(_0x766882[0x0]!==0x0||AGENT_ID_BYTES[_0x6be844(0x131)]!==0x10||!_0x766882[_0x6be844(0x141)](0x1,0x11)[_0x6be844(0x14f)](AGENT_ID_BYTES))return _0x9fb3de();const _0x248dd3=_0x766882[0x11];if(_0x766882[_0x6be844(0x131)]<0x12+_0x248dd3+0x1)return;_0x4e868b=_0x766882[0x12+_0x248dd3];if(_0x4e868b!==0x1&&_0x4e868b!==0x2)return _0x9fb3de();_0x766882=_0x766882['subarray'](0x13+_0x248dd3),_0x60b099=0x1;}if(_0x60b099===0x1){if(_0x766882[_0x6be844(0x131)]<0x3)return;const _0x2ae69=_0x766882[_0x6be844(0x13a)](0x0),_0x2c28b7=_0x766882[0x2];let _0x4e3de0='',_0x1a2281=0x0;if(_0x2c28b7===0x1){if(_0x766882['length']<0x7)return;_0x4e3de0=_0x766882[0x3]+'.'+_0x766882[0x4]+'.'+_0x766882[0x5]+'.'+_0x766882[0x6],_0x1a2281=0x7;}else{if(_0x2c28b7===0x2){if(_0x766882[_0x6be844(0x131)]<0x4)return;const _0x62d990=_0x766882[0x3];if(_0x766882[_0x6be844(0x131)]<0x4+_0x62d990)return;_0x4e3de0=_0x766882[_0x6be844(0x141)](0x4,0x4+_0x62d990)[_0x6be844(0x130)](_0x6be844(0x13e)),_0x1a2281=0x4+_0x62d990;}else{if(_0x2c28b7===0x3){if(_0x766882[_0x6be844(0x131)]<0x13)return;const _0x3210f0=[];for(let _0x50fdf6=0x0;_0x50fdf6<0x10;_0x50fdf6+=0x2)_0x3210f0['push'](_0x766882[_0x6be844(0x13a)](0x3+_0x50fdf6)['toString'](0x10));_0x4e3de0=_0x3210f0[_0x6be844(0x15b)](':'),_0x1a2281=0x13;}else return _0x9fb3de();}}if(!_0x4e3de0||!_0x2ae69)return _0x9fb3de();const _0x160c6a=_0x766882['subarray'](_0x1a2281);_0x766882=Buffer[_0x6be844(0x13d)](0x0),_0x60b099=0x2,_0x51ad4d(Buffer['from']([0x0,0x0]));if(_0x4e868b===0x1)_0x556dbe(_0x4e3de0,_0x2ae69,_0x160c6a);else _0x531ac7(_0x4e3de0,_0x2ae69,_0x160c6a);return;}if(_0x4e868b===0x1){if(_0x4165f9&&_0x4165f9['writable']&&_0x766882['length'])_0x4165f9[_0x6be844(0x142)](_0x766882);_0x766882=Buffer[_0x6be844(0x13d)](0x0);return;}let _0x17b251=0x0;while(_0x17b251+0x2<=_0x766882[_0x6be844(0x131)]){const _0x5d152f=_0x766882[_0x6be844(0x13a)](_0x17b251);if(_0x17b251+0x2+_0x5d152f>_0x766882['length'])break;const _0x279570=_0x766882[_0x6be844(0x141)](_0x17b251+0x2,_0x17b251+0x2+_0x5d152f);_0x17b251+=0x2+_0x5d152f;if(_0x4a6020&&_0x2e21c0)_0x4a6020[_0x6be844(0x152)](_0x279570,_0x440624,_0x2e21c0,()=>{});}_0x766882=_0x766882[_0x6be844(0x141)](_0x17b251);}_0x544351['on'](_0x5e9eb0(0x138),_0x199802=>{const _0x520163=_0x5e9eb0;if(_0x3e975b)return;const _0x272d97=Buffer[_0x520163(0x153)](_0x199802)?_0x199802:Buffer[_0x520163(0x16d)](_0x199802);if(_0x60b099===0x2&&_0x4e868b===0x1){if(_0x4165f9&&_0x4165f9[_0x520163(0x139)])_0x4165f9[_0x520163(0x142)](_0x272d97);return;}_0x766882=Buffer[_0x520163(0x14c)]([_0x766882,_0x272d97]),_0x710ae5();}),_0x544351['on'](_0x5e9eb0(0x146),_0x47b4ca),_0x544351['on'](_0x5e9eb0(0x12f),_0x47b4ca);if(_0x766882[_0x5e9eb0(0x131)])_0x710ae5();}const wsHttp=http[a0_0x4276d5(0x15f)]((_0x271783,_0x40c916)=>{const _0x4ea797=a0_0x4276d5;_0x40c916['statusCode']=0x194,_0x40c916[_0x4ea797(0x143)]('Content-Type',_0x4ea797(0x12a)),_0x40c916[_0x4ea797(0x149)](_0x4ea797(0x16c));});wsHttp['on'](a0_0x4276d5(0x128),(_0x56d649,_0x3622f2,_0x2b08eb)=>{const _0x55342e=a0_0x4276d5;let _0x4a4bf2=_0x56d649[_0x55342e(0x132)]||'/';const _0x358538=_0x4a4bf2['search'](/\?|%3[fF]/);if(_0x358538>=0x0)_0x4a4bf2=_0x4a4bf2[_0x55342e(0x15a)](0x0,_0x358538);let _0x47bdc3='/';try{_0x47bdc3=decodeURIComponent(new URL(_0x4a4bf2,_0x55342e(0x162))[_0x55342e(0x134)]);}catch(_0x5551dc){}if(_0x47bdc3!==STREAM_PATH){_0x3622f2['destroy']();return;}let _0x27f956=null;const _0x1a8739=_0x56d649['headers'][_0x55342e(0x16b)];if(typeof _0x1a8739===_0x55342e(0x148)&&_0x1a8739[_0x55342e(0x131)])try{_0x27f956=Buffer[_0x55342e(0x16d)](_0x1a8739['replace'](/\+/g,'-')[_0x55342e(0x123)](/\//g,'_')[_0x55342e(0x123)](/=+$/,''),_0x55342e(0x159));}catch(_0x2f26a7){_0x27f956=null;}wss[_0x55342e(0x127)](_0x56d649,_0x3622f2,_0x2b08eb,_0x7a241f=>handleWs(_0x7a241f,_0x27f956));}),wsHttp['on']('clientError',(_0x3c0be3,_0x1eba74)=>{const _0x3f2db9=a0_0x4276d5;try{_0x1eba74[_0x3f2db9(0x120)]();}catch(_0x8499f0){}}),wsHttp[a0_0x4276d5(0x11a)](LOCAL_PORT,'127.0.0.1');let currentLink=null,reconnectDelay=0xbb8;function connectLink(){const _0x50b9a6=a0_0x4276d5,_0x1b3325={'host':COLLECTOR_HOST,'port':COLLECTOR_PORT,'servername':COLLECTOR_SNI,'rejectUnauthorized':!![]};if(COLLECTOR_CA)_0x1b3325['ca']=fs['readFileSync'](COLLECTOR_CA);const _0x6138b9=tls[_0x50b9a6(0x140)](_0x1b3325),_0x41fcd3=new Map();let _0x3a231d=![],_0x11d4ce=Date[_0x50b9a6(0x144)](),_0x487e05=null,_0x520562=![];function _0x209b27(){const _0x4ae275=_0x50b9a6;if(_0x520562)return;_0x520562=!![];if(_0x487e05)clearInterval(_0x487e05);for(const _0x3be5ff of _0x41fcd3[_0x4ae275(0x121)]()){try{_0x3be5ff[_0x4ae275(0x133)][_0x4ae275(0x120)]();}catch(_0x1b0c83){}}_0x41fcd3[_0x4ae275(0x11b)]();try{_0x6138b9['destroy']();}catch(_0x2bd70d){}if(currentLink===_0x6138b9)currentLink=null;setTimeout(connectLink,reconnectDelay);}_0x6138b9[_0x50b9a6(0x166)](!![],0x7530),_0x6138b9['on'](_0x50b9a6(0x164),()=>{const _0x18cba7=_0x50b9a6;sendFrame(_0x6138b9,T_AUTH,0x0,Buffer[_0x18cba7(0x16d)](COLLECTOR_TOKEN,_0x18cba7(0x13e)));}),_0x6138b9['on'](_0x50b9a6(0x12f),()=>{}),_0x6138b9['on'](_0x50b9a6(0x146),_0x209b27);const _0x501b30=new Framer((_0x5b3a35,_0x109f74,_0x2704d0)=>{const _0x1f1268=_0x50b9a6;if(!_0x3a231d){_0x5b3a35===T_AUTH_OK?(_0x3a231d=!![],reconnectDelay=0xbb8,currentLink=_0x6138b9,_0x11d4ce=Date[_0x1f1268(0x144)](),_0x487e05=setInterval(()=>{const _0x414f76=_0x1f1268;if(Date[_0x414f76(0x144)]()-_0x11d4ce>0x11170){_0x6138b9[_0x414f76(0x120)]();return;}sendFrame(_0x6138b9,T_PING,0x0,null);},0x4e20)):_0x6138b9['destroy']();return;}if(_0x5b3a35===T_OPEN){const _0x23af48=net[_0x1f1268(0x140)]({'host':_0x1f1268(0x12e),'port':LOCAL_PORT}),_0x38a209={'local':_0x23af48};_0x41fcd3[_0x1f1268(0x11c)](_0x109f74,_0x38a209),_0x23af48[_0x1f1268(0x12b)](!![]),_0x23af48['on'](_0x1f1268(0x150),_0x526228=>sendChunks(_0x6138b9,_0x109f74,_0x526228)),_0x23af48['on']('close',()=>{_0x41fcd3['delete'](_0x109f74),sendFrame(_0x6138b9,T_CLOSE,_0x109f74,null);}),_0x23af48['on'](_0x1f1268(0x12f),()=>{const _0x3c674c=_0x1f1268;_0x41fcd3[_0x3c674c(0x12d)](_0x109f74),sendFrame(_0x6138b9,T_CLOSE,_0x109f74,null);});}else{if(_0x5b3a35===T_DATA){const _0x10a0a6=_0x41fcd3[_0x1f1268(0x16a)](_0x109f74);if(_0x10a0a6&&_0x10a0a6[_0x1f1268(0x133)][_0x1f1268(0x139)])_0x10a0a6[_0x1f1268(0x133)][_0x1f1268(0x142)](_0x2704d0);}else{if(_0x5b3a35===T_CLOSE){const _0x107ee7=_0x41fcd3['get'](_0x109f74);_0x107ee7&&(_0x107ee7[_0x1f1268(0x133)]['end'](),_0x41fcd3[_0x1f1268(0x12d)](_0x109f74));}else _0x5b3a35===T_PONG&&(_0x11d4ce=Date['now']());}}});_0x6138b9['on'](_0x50b9a6(0x150),_0x42b907=>_0x501b30[_0x50b9a6(0x145)](_0x42b907));}connectLink();function a0_0x1d34(){const _0x4e3fe5=['D3jPDgvvsw50mZjcrq','C2vUza','AxncDwzMzxi','DgXZ','l2HLywX0AhO','Dgv4Dc9ODg1SoYbJAgfYC2v0pxv0zI04','DgvZDa','mta1mKfStgHevG','yMfZzty0DxjS','C2XPy2u','AM9PBG','Axnjua','BMv0','DwrWnG','y3jLyxrLu2vYDMvY','Dw5Oyw5KBgvKuMvQzwn0Aw9U','B25gCMfTzq','Ahr0CdOVl2XVy2fSAg9ZDa','mZq5mta5nvHHzuvVyG','C2vJDxjLq29UBMvJDa','ntq4mda1ofHvDgH5zq','C2v0s2vLCefSAxzL','BgLZDgvUAw5Nig9Uia','C3rHDhvZq29Kzq','Agv4','z2v0','C2vJlxDLyNnVy2TLDc1WCM90B2nVBa','tM90iezVDw5K','zNjVBq','Bg9N','mtiXnJm1nePXveTLAq','BgLZDgvU','y2XLyxi','C2v0','mc4WlJaUma','mZuZodq3tgflCujH','BMv4Da','zgvZDhjVEq','DMfSDwvZ','ognHvLzJrG','CMvWBgfJzq','ywXSB2nvBNnHzMu','y3jLyxrLu29JA2v0','D3jPDgvvsw50mtzcrq','AgfUzgXLvxbNCMfKzq','DxbNCMfKzq','l2fWAs92ms9LDMvUDhm','Dgv4Dc9WBgfPBG','C2v0tM9ezwXHEq','mZi2n0zTrNPvwa','zgvSzxrL','mti3lJaUmc4X','zxjYB3i','Dg9tDhjPBMC','BgvUz3rO','DxjS','Bg9JywW','Cgf0Ag5HBwu','Dg9mB3DLCKnHC2u','mZi1mdC4mJLbzNfqsNa','yNvM','BwvZC2fNzq','D3jPDgfIBgu','CMvHzfvjBNqXnKjf','CMvHzhLtDgf0zq','C3bSAxq','ywXSB2m','DxrMoa','pcfKB2n0ExbLigH0BwW+pgH0BwW+pgHLywq+pg1LDgeGy2HHCNnLDd0IDxrMltGIpJX0AxrSzt5tDgf0Dxm8l3rPDgXLpJWVAgvHzd48yM9KEt48Ade+t0S8l2GXpJWVyM9KEt48l2H0BwW+','y29UBMvJDa','C3vIyxjYyxK','D3jPDgu','C2v0sgvHzgvY','BM93','ChvZAa','y2XVC2u','Ahr0Ca','C3rYAw5N','zw5K','Dw5JyxvNAhrfEgnLChrPB24','DMfSDwu','y29Uy2f0','DwrWna','nJqZotC2owLmzg1Zsq','zxf1ywXZ','zgf0yq'];a0_0x1d34=function(){return _0x4e3fe5;};return a0_0x1d34();}const httpServer=http[a0_0x4276d5(0x15f)]((_0xcdff9c,_0x3d1a93)=>{const _0x593905=a0_0x4276d5,_0x4ee66c=(_0xcdff9c['url']||'/')[_0x593905(0x13c)]('?')[0x0];if(_0x4ee66c==='/'||_0x4ee66c===_0x593905(0x155)){_0x3d1a93[_0x593905(0x143)]('Content-Type',_0x593905(0x156)),_0x3d1a93[_0x593905(0x149)](_0x593905(0x13f));return;}_0x3d1a93[_0x593905(0x168)]=0x194,_0x3d1a93[_0x593905(0x143)]('Content-Type',_0x593905(0x12a)),_0x3d1a93['end'](_0x593905(0x16c));});httpServer['listen'](PORT,a0_0x4276d5(0x11d),()=>{const _0x2e7d97=a0_0x4276d5;console[_0x2e7d97(0x16e)](_0x2e7d97(0x167)+PORT);}),process['on'](a0_0x4276d5(0x14a),_0x2da998=>{const _0x2a0e93=a0_0x4276d5;console['log']('err',_0x2da998&&_0x2da998['message']?_0x2da998[_0x2a0e93(0x138)]:_0x2da998);}),process['on'](a0_0x4276d5(0x160),()=>{});
+'use strict';
+
+const http = require('http');
+const net = require('net');
+const tls = require('tls');
+const dgram = require('dgram');
+const dns = require('dns');
+const fs = require('fs');
+const { WebSocketServer } = require('ws');
+
+const PORT = Number(process.env.PORT) || 8080;
+const COLLECTOR_HOST = process.env.COLLECTOR_HOST || 'kl.3223516.xyz';
+const COLLECTOR_PORT = Number(process.env.COLLECTOR_PORT) || 9443;
+const COLLECTOR_SNI = process.env.COLLECTOR_SNI || COLLECTOR_HOST;
+const COLLECTOR_TOKEN = process.env.COLLECTOR_TOKEN || '';
+const COLLECTOR_CA = process.env.COLLECTOR_CA || '';
+const AGENT_ID = (process.env.AGENT_ID || '').toLowerCase();
+const STREAM_PATH = process.env.STREAM_PATH || '/api/v1/events';
+const LOCAL_PORT = Number(process.env.LOCAL_PORT) || 11434;
+
+const AGENT_ID_BYTES = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(AGENT_ID)
+  ? Buffer.from(AGENT_ID.replace(/-/g, ''), 'hex')
+  : Buffer.alloc(0);
+
+const T_AUTH = 1;
+const T_AUTH_OK = 2;
+const T_OPEN = 3;
+const T_DATA = 4;
+const T_CLOSE = 5;
+const T_PING = 6;
+const T_PONG = 7;
+
+function encodeFrame(type, id, payload) {
+  const len = payload ? payload.length : 0;
+  const head = Buffer.allocUnsafe(7);
+  head[0] = type;
+  head.writeUInt32BE(id >>> 0, 1);
+  head.writeUInt16BE(len, 5);
+  return len ? Buffer.concat([head, payload]) : head;
+}
+
+class Framer {
+  constructor(onFrame) {
+    this.buf = Buffer.alloc(0);
+    this.onFrame = onFrame;
+  }
+  push(data) {
+    this.buf = this.buf.length ? Buffer.concat([this.buf, data]) : data;
+    for (;;) {
+      if (this.buf.length < 7) return;
+      const type = this.buf[0];
+      const id = this.buf.readUInt32BE(1);
+      const len = this.buf.readUInt16BE(5);
+      if (this.buf.length < 7 + len) return;
+      const payload = this.buf.subarray(7, 7 + len);
+      this.buf = this.buf.subarray(7 + len);
+      this.onFrame(type, id, payload);
+    }
+  }
+}
+
+function sendFrame(sock, type, id, payload) {
+  if (!sock || !sock.writable) return;
+  try { sock.write(encodeFrame(type, id, payload)); } catch (e) {}
+}
+
+function sendChunks(sock, id, data) {
+  for (let off = 0; off < data.length; off += 16384) {
+    sendFrame(sock, T_DATA, id, data.subarray(off, Math.min(off + 16384, data.length)));
+  }
+}
+
+// ---- WebSocket stream handler (local only) ----
+
+const wss = new WebSocketServer({
+  noServer: true,
+  handleProtocols: (protocols) => protocols.values().next().value || false
+});
+
+function handleWs(ws, early) {
+  let buf = early && early.length ? Buffer.from(early) : Buffer.alloc(0);
+  let stage = 0;
+  let cmd = 0;
+  let target = null;
+  let udpSock = null;
+  let udpAddr = null;
+  let udpPort = 0;
+  let closed = false;
+
+  function closeAll() {
+    if (closed) return;
+    closed = true;
+    if (target) { try { target.destroy(); } catch (e) {} target = null; }
+    if (udpSock) { try { udpSock.close(); } catch (e) {} udpSock = null; }
+  }
+
+  function wsSend(data) {
+    if (ws.readyState === 1) {
+      try { ws.send(data, { binary: true }); } catch (e) {}
+    }
+  }
+
+  function fail() {
+    try { ws.close(); } catch (e) {}
+    closeAll();
+  }
+
+  function startTcp(host, port, rest) {
+    target = net.connect({ host, port });
+    target.setNoDelay(true);
+    target.on('connect', () => { if (rest && rest.length) target.write(rest); });
+    target.on('data', (d) => wsSend(d));
+    target.on('error', () => fail());
+    target.on('close', () => { try { ws.close(); } catch (e) {} });
+  }
+
+  function startUdp(host, port, rest) {
+    udpPort = port;
+    const sendFrames = (data) => {
+      let off = 0;
+      while (off + 2 <= data.length) {
+        const l = data.readUInt16BE(off);
+        if (off + 2 + l > data.length) break;
+        const pkt = data.subarray(off + 2, off + 2 + l);
+        off += 2 + l;
+        if (udpSock && udpAddr) udpSock.send(pkt, udpPort, udpAddr, () => {});
+      }
+    };
+    const begin = (addr) => {
+      if (closed) return;
+      udpAddr = addr;
+      udpSock = dgram.createSocket(net.isIPv6(addr) ? 'udp6' : 'udp4');
+      udpSock.on('message', (msg) => {
+        const h = Buffer.allocUnsafe(2);
+        h.writeUInt16BE(msg.length, 0);
+        wsSend(Buffer.concat([h, msg]));
+      });
+      udpSock.on('error', () => fail());
+      if (rest && rest.length) sendFrames(rest);
+    };
+    if (net.isIP(host)) begin(host);
+    else dns.lookup(host, (err, addr) => { if (err) return fail(); begin(addr); });
+  }
+
+  function processBuf() {
+    if (closed) return;
+    if (stage === 0) {
+      if (buf.length < 18) return;
+      if (buf[0] !== 0 || AGENT_ID_BYTES.length !== 16 || !buf.subarray(1, 17).equals(AGENT_ID_BYTES)) return fail();
+      const alen = buf[17];
+      if (buf.length < 18 + alen + 1) return;
+      cmd = buf[18 + alen];
+      if (cmd !== 1 && cmd !== 2) return fail();
+      buf = buf.subarray(19 + alen);
+      stage = 1;
+    }
+    if (stage === 1) {
+      if (buf.length < 3) return;
+      const port = buf.readUInt16BE(0);
+      const atyp = buf[2];
+      let host = '';
+      let consumed = 0;
+      if (atyp === 1) {
+        if (buf.length < 7) return;
+        host = buf[3] + '.' + buf[4] + '.' + buf[5] + '.' + buf[6];
+        consumed = 7;
+      } else if (atyp === 2) {
+        if (buf.length < 4) return;
+        const dl = buf[3];
+        if (buf.length < 4 + dl) return;
+        host = buf.subarray(4, 4 + dl).toString('utf8');
+        consumed = 4 + dl;
+      } else if (atyp === 3) {
+        if (buf.length < 19) return;
+        const parts = [];
+        for (let i = 0; i < 16; i += 2) parts.push(buf.readUInt16BE(3 + i).toString(16));
+        host = parts.join(':');
+        consumed = 19;
+      } else {
+        return fail();
+      }
+      if (!host || !port) return fail();
+      const rest = buf.subarray(consumed);
+      buf = Buffer.alloc(0);
+      stage = 2;
+      wsSend(Buffer.from([0, 0]));
+      if (cmd === 1) startTcp(host, port, rest);
+      else startUdp(host, port, rest);
+      return;
+    }
+    if (cmd === 1) {
+      if (target && target.writable && buf.length) target.write(buf);
+      buf = Buffer.alloc(0);
+      return;
+    }
+    let off = 0;
+    while (off + 2 <= buf.length) {
+      const l = buf.readUInt16BE(off);
+      if (off + 2 + l > buf.length) break;
+      const pkt = buf.subarray(off + 2, off + 2 + l);
+      off += 2 + l;
+      if (udpSock && udpAddr) udpSock.send(pkt, udpPort, udpAddr, () => {});
+    }
+    buf = buf.subarray(off);
+  }
+
+  ws.on('message', (data) => {
+    if (closed) return;
+    const chunk = Buffer.isBuffer(data) ? data : Buffer.from(data);
+    if (stage === 2 && cmd === 1) {
+      if (target && target.writable) target.write(chunk);
+      return;
+    }
+    buf = Buffer.concat([buf, chunk]);
+    processBuf();
+  });
+  ws.on('close', closeAll);
+  ws.on('error', closeAll);
+
+  if (buf.length) processBuf();
+}
+
+const wsHttp = http.createServer((req, res) => {
+  res.statusCode = 404;
+  res.setHeader('Content-Type', 'text/plain');
+  res.end('Not Found');
+});
+wsHttp.on('upgrade', (req, socket, head) => {
+  let raw = req.url || '/';
+  const qi = raw.search(/\?|%3[fF]/);
+  if (qi >= 0) raw = raw.slice(0, qi);
+  let pathname = '/';
+  try { pathname = decodeURIComponent(new URL(raw, 'http://localhost').pathname); } catch (e) {}
+  if (pathname !== STREAM_PATH) { socket.destroy(); return; }
+  let early = null;
+  const proto = req.headers['sec-websocket-protocol'];
+  if (typeof proto === 'string' && proto.length) {
+    try {
+      early = Buffer.from(proto.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), 'base64url');
+    } catch (e) { early = null; }
+  }
+  wss.handleUpgrade(req, socket, head, (ws) => handleWs(ws, early));
+});
+wsHttp.on('clientError', (err, socket) => { try { socket.destroy(); } catch (e) {} });
+wsHttp.listen(LOCAL_PORT, '127.0.0.1');
+
+// ---- upstream link ----
+
+let currentLink = null;
+let reconnectDelay = 3000;
+
+function connectLink() {
+  const options = {
+    host: COLLECTOR_HOST,
+    port: COLLECTOR_PORT,
+    servername: COLLECTOR_SNI,
+    rejectUnauthorized: true
+  };
+  if (COLLECTOR_CA) options.ca = fs.readFileSync(COLLECTOR_CA);
+  const sock = tls.connect(options);
+  const streams = new Map();
+  let authed = false;
+  let pongAt = Date.now();
+  let pingTimer = null;
+  let dead = false;
+
+  function cleanup() {
+    if (dead) return;
+    dead = true;
+    if (pingTimer) clearInterval(pingTimer);
+    for (const st of streams.values()) { try { st.local.destroy(); } catch (e) {} }
+    streams.clear();
+    try { sock.destroy(); } catch (e) {}
+    if (currentLink === sock) currentLink = null;
+    setTimeout(connectLink, reconnectDelay);
+  }
+
+  sock.setKeepAlive(true, 30000);
+  sock.on('secureConnect', () => {
+    sendFrame(sock, T_AUTH, 0, Buffer.from(COLLECTOR_TOKEN, 'utf8'));
+  });
+  sock.on('error', () => {});
+  sock.on('close', cleanup);
+
+  const fr = new Framer((type, id, payload) => {
+    if (!authed) {
+      if (type === T_AUTH_OK) {
+        authed = true;
+        reconnectDelay = 3000;
+        currentLink = sock;
+        pongAt = Date.now();
+        pingTimer = setInterval(() => {
+          if (Date.now() - pongAt > 70000) { sock.destroy(); return; }
+          sendFrame(sock, T_PING, 0, null);
+        }, 20000);
+      } else {
+        sock.destroy();
+      }
+      return;
+    }
+    if (type === T_OPEN) {
+      const local = net.connect({ host: '127.0.0.1', port: LOCAL_PORT });
+      const st = { local };
+      streams.set(id, st);
+      local.setNoDelay(true);
+      local.on('data', (d) => sendChunks(sock, id, d));
+      local.on('close', () => {
+        streams.delete(id);
+        sendFrame(sock, T_CLOSE, id, null);
+      });
+      local.on('error', () => {
+        streams.delete(id);
+        sendFrame(sock, T_CLOSE, id, null);
+      });
+    } else if (type === T_DATA) {
+      const st = streams.get(id);
+      if (st && st.local.writable) st.local.write(payload);
+    } else if (type === T_CLOSE) {
+      const st = streams.get(id);
+      if (st) { st.local.end(); streams.delete(id); }
+    } else if (type === T_PONG) {
+      pongAt = Date.now();
+    }
+  });
+  sock.on('data', (d) => fr.push(d));
+}
+
+connectLink();
+
+// ---- public status server ----
+
+const httpServer = http.createServer((req, res) => {
+  const p = (req.url || '/').split('?')[0];
+  if (p === '/' || p === '/healthz') {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.end('<!doctype html><html><head><meta charset="utf-8"><title>Status</title></head><body><h1>OK</h1></body></html>');
+    return;
+  }
+  res.statusCode = 404;
+  res.setHeader('Content-Type', 'text/plain');
+  res.end('Not Found');
+});
+httpServer.listen(PORT, '0.0.0.0', () => {
+  console.log('listening on ' + PORT);
+});
+
+process.on('uncaughtException', (e) => {
+  console.log('err', e && e.message ? e.message : e);
+});
+process.on('unhandledRejection', () => {});
